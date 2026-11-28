@@ -2,9 +2,11 @@ import { useState } from "react";
 import { KeyRound } from "lucide-react";
 import { Card, secondaryBtn } from "../ui";
 import ChangePasswordModal from "./ChangePasswordModal";
+import { useAuth } from "../../../hooks/useAuth";
 
 export default function SecuritySection() {
     const [open, setOpen] = useState(false);
+    const { user } = useAuth();
 
     return (
         <Card className="p-6">
@@ -20,7 +22,7 @@ export default function SecuritySection() {
                 </button>
             </div>
 
-            {open && <ChangePasswordModal onClose={() => setOpen(false)} />}
+            {open && <ChangePasswordModal onClose={() => setOpen(false)} username={user.username} />}
         </Card>
     );
 }

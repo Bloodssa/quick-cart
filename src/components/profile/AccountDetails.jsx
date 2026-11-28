@@ -67,7 +67,7 @@ export default function AccountDetails({ label, user, onNavigate }) {
             </div>
 
             {modal === "profile" && <EditProfileModal user={user} onClose={closeModal} />}
-            {modal === "password" && <ChangePasswordModal onClose={closeModal} />}
+            {modal === "password" && <ChangePasswordModal username={user.username} onClose={closeModal} />}
         </section>
     );
 }

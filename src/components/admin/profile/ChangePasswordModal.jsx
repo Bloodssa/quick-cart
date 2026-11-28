@@ -6,16 +6,31 @@ import { useChangePassword } from "../../../queries/users";
 import FormField from "../../form/FormField";
 import { primaryBtn, secondaryBtn } from "../ui";
 
-function validate(v) {
+const DEMO_ACCOUNTS = ["qc.test", "adminqq"];
+
+function validate(v, username) {
     const errors = {};
-    if (!v.currentPassword) errors.currentPassword = "Enter your current password.";
-    if (v.newPassword.length < 8 || !/\d/.test(v.newPassword)) errors.newPassword = "Use at least 8 characters, including a number.";
-    else if (v.newPassword === v.currentPassword) errors.newPassword = "Choose a password different from the current one.";
-    if (v.confirmPassword !== v.newPassword) errors.confirmPassword = "Passwords do not match.";
+    if (DEMO_ACCOUNTS.includes(username)) {
+        errors.currentPassword = "Demo accounts cannot change their password.";
+        return errors;
+    }
+    if (!v.currentPassword) {
+        errors.currentPassword = "Enter your current password.";
+    }
+    if (v.newPassword.length < 8 || !/\d/.test(v.newPassword)) {
+        errors.newPassword =
+            "Use at least 8 characters, including a number.";
+    } else if (v.newPassword === v.currentPassword) {
+        errors.newPassword =
+            "Choose a password different from the current one.";
+    }
+    if (v.confirmPassword !== v.newPassword) {
+        errors.confirmPassword = "Passwords do not match.";
+    }
     return errors;
 }
 
-export default function ChangePasswordModal({ onClose }) {
+export default function ChangePasswordModal({ onClose, username }) {
     const dialogRef = useRef(null);
     const [values, setValues] = useState({ currentPassword: "", newPassword: "", confirmPassword: "" });
     const [errors, setErrors] = useState({});
@@ -38,7 +53,7 @@ export default function ChangePasswordModal({ onClose }) {
 
     function handleSubmit(e) {
         e.preventDefault();
-        const found = validate(values);
+        const found = validate(values, username);
         setErrors(found);
         setFormError("");
         if (Object.keys(found).length > 0) return;
