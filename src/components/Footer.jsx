@@ -34,30 +34,26 @@ const Footer = () => {
                         <h3 className="font-bold text-neutral-900 text-sm">Shop</h3>
                         <ul className="space-y-2.5 text-sm">
                             <li><Link to="/" className="hover:text-accent-300 transition-colors">Home</Link></li>
-                            <li><Link to="/categories" className="hover:text-accent-300 transition-colors">Categories</Link></li>
-                            <li><Link to="/deals" className="hover:text-accent-300 transition-colors">Deals</Link></li>
-                            <li><Link to="/new-arrivals" className="hover:text-accent-300 transition-colors">New Arrivals</Link></li>
-                            <li><Link to="/best-sellers" className="hover:text-accent-300 transition-colors">Best Sellers</Link></li>
+                            <li><Link to="/products?categoryId=8" className="hover:text-accent-300 transition-colors">Categories</Link></li>
+                            <li><Link to="/products?deals=true" className="hover:text-accent-300 transition-colors">Deals</Link></li>
+                            <li><Link to="/products?newArrivals=true&sort=newest" className="hover:text-accent-300 transition-colors">New Arrivals</Link></li>
+                            <li><Link to="/products?bestSellers=true&sort=popular" className="hover:text-accent-300 transition-colors">Best Sellers</Link></li>
                         </ul>
                     </div>
                     <div className="space-y-3">
                         <h3 className="font-bold text-neutral-900 text-sm">Customer Service</h3>
                         <ul className="space-y-2.5 text-sm">
-                            <li><Link to="/contact" className="hover:text-accent-300 transition-colors">Contact Us</Link></li>
-                            <li><Link to="/shipping" className="hover:text-accent-300 transition-colors">Shipping Info</Link></li>
-                            <li><Link to="/returns" className="hover:text-accent-300 transition-colors">Returns</Link></li>
-                            <li><Link to="/faq" className="hover:text-accent-300 transition-colors">FAQ</Link></li>
-                            <li><Link to="/help" className="hover:text-accent-300 transition-colors">Help Center</Link></li>
+                            <li><a href="/customer-service#contact" className="hover:text-accent-300 transition-colors">Contact Us</a></li>
+                            <li><a href="/customer-service#shipping" className="hover:text-accent-300 transition-colors">Shipping Info</a></li>
+                            <li><a href="/customer-service#returns" className="hover:text-accent-300 transition-colors">Returns</a></li>
+                            <li><a href="/customer-service#faq" className="hover:text-accent-300 transition-colors">FAQ</a></li>
                         </ul>
                     </div>
                     <div className="space-y-3">
                         <h3 className="font-bold text-neutral-900 text-sm">Company</h3>
                         <ul className="space-y-2.5 text-sm">
-                            <li><Link to="/about" className="hover:text-accent-300 transition-colors">About Us</Link></li>
-                            <li><Link to="/careers" className="hover:text-accent-300 transition-colors">Careers</Link></li>
-                            <li><Link to="/blog" className="hover:text-accent-300 transition-colors">Blog</Link></li>
-                            <li><Link to="/press" className="hover:text-accent-300 transition-colors">Press</Link></li>
-                            <li><Link to="/partner" className="hover:text-accent-300 transition-colors">Partner</Link></li>
+                            <li><a href="/customer-service#about" className="hover:text-accent-300 transition-colors">About Us</a></li>
+                            <li><a href="/customer-service#contact" className="hover:text-accent-300 transition-colors">Contact Us</a></li>
                         </ul>
                     </div>
                     <div className="space-y-3">

@@ -24,6 +24,7 @@ import Checkout from "./pages/customer/Checkout";
 import OrderDetails from "./pages/customer/OrderDetails";
 import AdminOrderDetails from "./pages/admin/OrderDetails";
 import Reviews from "./pages/admin/Reviews";
+import CustomerServicePage from "./pages/CustomerServicePage";
 
 const AdminLayout = lazy(() => import("./layouts/AdminLayout"));
 const Dashboard = lazy(() => import("./pages/admin/Dashboard"));
@@ -40,6 +41,7 @@ function App() {
           <Route path="/products" element={<ProductsPage />} />
           <Route path="/products/:id" element={<ProductPage />} />
           <Route path="/cart" element={<Cart />} />
+          <Route path="/customer-service" element={<CustomerServicePage />} />
 
           {/* Guest only page */}
           <Route element={<GuestRoute />}>
