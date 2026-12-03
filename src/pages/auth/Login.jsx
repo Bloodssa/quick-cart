@@ -6,6 +6,7 @@ import { useAuth } from "../../hooks/useAuth";
 import { getErrorMessage, getRetryAfter } from "../../api/client";
 import { useCountdown } from "../../hooks/useCountdown";
 import { useDocumentTitle } from "../../hooks/useDocumentTitle";
+import DemoAccount from "../../components/home/DemoAccount";
 
 export default function Login() {
     const { login } = useAuth();
@@ -13,29 +14,37 @@ export default function Login() {
     const [submitting, setSubmitting] = useState(false);
     const [password, setPassword] = useState("");
     const [cooldown, setCooldown] = useCountdown();
+    const [activeDemo, setActiveDemo] = useState(null);
     useDocumentTitle("Login");
-    
-    async function handleSubmit(event) {
-        event.preventDefault();
-        const form = new FormData(event.currentTarget);
 
+    async function submitLogin(credentials) {
         setError(null);
         setSubmitting(true);
         try {
-            await login({ username: form.get("username").trim(), password: form.get("password") });
+            await login(credentials);
         } catch (err) {
+            setPassword("");
             const retryAfter = getRetryAfter(err);
             if (retryAfter) {
-                setError(null);
-                setPassword("");
                 setCooldown(retryAfter);
                 return;
             }
             setError(getErrorMessage(err));
-            setPassword("");
         } finally {
             setSubmitting(false);
+            setActiveDemo(null);
         }
+    }
+
+    function handleSubmit(event) {
+        event.preventDefault();
+        const form = new FormData(event.currentTarget);
+        submitLogin({ username: form.get("username").trim(), password: form.get("password") });
+    }
+
+    function handleDemoLogin(credentials) {
+        setActiveDemo(credentials.username);
+        submitLogin(credentials);
     }
 
     return (
@@ -84,6 +93,11 @@ export default function Login() {
                             : "Log in"}
                 </button>
             </form>
+            <DemoAccount
+                onSelect={handleDemoLogin}
+                disabled={submitting || cooldown > 0}
+                activeUsername={activeDemo}
+            />
         </AuthShell>
     );
 }
